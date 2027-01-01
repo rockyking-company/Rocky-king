@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101713"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232e7048'/%3E%3Ctext x='16' y='21' font-size='13' font-weight='bold' text-anchor='middle' fill='white'%3ERK%3C/text%3E%3C/svg%3E"><title>ROCKY KING COMPANY | MEENA BAJAR</title>
+<style>
+:root{--bg:#0d1410;--panel:#17231b;--green:#2e7048;--text:#f5faf6;--muted:#a8b9ad;--line:#304638}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#244532 0,#101713 42%,#0b100d 100%);font-family:system-ui,Segoe UI,sans-serif;color:var(--text);min-height:100vh;padding:24px 15px 40px}.wrap{max-width:760px;margin:auto}.brand{text-align:center;padding:16px 10px 20px}.brand h1{font-size:clamp(27px,6vw,42px);letter-spacing:2px;margin:0;font-weight:850}.brand p{margin:5px 0 0;color:#b7d4c0;letter-spacing:5px;font-size:12px;font-weight:700}.line{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:4px 0 22px}.hero{background:linear-gradient(145deg,#28563a,#183524 68%,#14281c);border:1px solid #416b50;border-radius:22px;padding:30px 20px;text-align:center;box-shadow:0 16px 45px #0005}.kicker{font-size:clamp(21px,5vw,28px);font-weight:850;letter-spacing:1.5px;margin:0 0 20px}.today{font-size:12px;color:#d0e5d6;letter-spacing:2px;font-weight:750}.result{font-size:clamp(48px,12vw,72px);line-height:1.1;font-weight:900;margin:9px 0 10px;overflow-wrap:anywhere}.date{font-size:13px;color:#c2d9c9}.section{display:flex;align-items:center;justify-content:space-between;margin:27px 2px 12px}.section h2{font-size:19px;margin:0}.count{font-size:12px;color:var(--muted);background:#1b2a20;border:1px solid var(--line);padding:6px 10px;border-radius:30px}.history{display:grid;gap:9px}.entry{display:flex;justify-content:space-between;gap:12px;padding:15px 16px;border:1px solid #293d30;background:linear-gradient(110deg,#19271e,#142019);border-radius:13px}.entry-date{font-size:14px;color:#d6e3d9}.entry-value{font-size:17px;font-weight:850;overflow-wrap:anywhere;text-align:right}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:13px}.admin{margin-top:25px;background:#142019;border:1px solid var(--line);border-radius:17px;padding:18px}.admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.admin-title{font-weight:800}.small,.notice{font-size:12px;color:var(--muted)}.small{margin-top:4px}.btn{border:0;border-radius:10px;padding:11px 15px;background:#2d7048;color:white;font-weight:800;cursor:pointer;font-size:13px}.btn.secondary{background:#26382c;border:1px solid #3c5945}.admin-form{display:none;margin-top:17px;padding-top:17px;border-top:1px solid var(--line)}.admin-form.show{display:block}.field{display:grid;gap:7px;margin-bottom:13px}.field label{font-size:12px;color:#c0d0c4;font-weight:700}.field input{width:100%;padding:13px 12px;border-radius:10px;border:1px solid #3a5542;background:#0d1711;color:white;font-size:16px}.actions{display:flex;gap:9px;flex-wrap:wrap}.notice{line-height:1.5;margin:12px 0 0}.status{font-size:12px;color:#c4d9ca;min-height:18px;margin-top:10px}.footer{text-align:center;color:#789181;font-size:11px;letter-spacing:1px;margin-top:25px}@media(min-width:600px){body{padding-top:35px}.hero{padding:34px}.admin{padding:21px}}
+[hidden]{display:none!important}.btn:disabled{opacity:.5;cursor:wait}.btn.danger{background:#7a2f2f}.link{background:none;border:0;color:#b7d4c0;text-decoration:underline;font-size:12px;cursor:pointer;padding:8px 0}input[type=date]{color-scheme:dark}
+</style></head><body><div class="wrap">
+<header class="brand"><h1>ROCKY KING</h1><p>COMPANY</p></header><div class="line"></div>
+<main><section class="hero"><h2 class="kicker">MEENA BAJAR</h2><div class="today">TODAY RESULT</div><div class="result" id="todayResult">Loading…</div><div class="date" id="todayDate"></div></section>
+<section><div class="section"><h2>Result History</h2><span class="count" id="historyCount">0 / 10 DAYS</span></div><div class="history" id="historyList"><div class="empty">Loading results…</div></div></section>
+<section class="admin"><div class="admin-head"><div><div class="admin-title">ADMIN PANEL</div><div class="small" id="adminHint">Only admin can update results</div></div><button class="btn" id="loginBtn">ADMIN LOGIN</button></div>
+<div class="admin-form" id="adminForm">
+<form id="loginFields"><div class="field"><label for="emailInput">ADMIN EMAIL</label><input id="emailInput" type="email" autocomplete="username" placeholder="Admin email" required></div><div class="field"><label for="passwordInput">PASSWORD</label><input id="passwordInput" type="password" autocomplete="current-password" placeholder="Admin password" required></div><div class="actions"><button class="btn" id="signInBtn">LOGIN</button><button type="button" class="btn secondary" id="closeBtn">CLOSE</button></div><button type="button" class="link" id="resetBtn">Password bhool gaye?</button></form>
+<form id="updateFields" hidden><div class="field"><label for="dateInput">DATE</label><input id="dateInput" type="date" required></div><div class="field"><label for="resultInput">RESULT (example: 60 OK)</label><input id="resultInput" maxlength="30" placeholder="60 OK"></div><div class="actions"><button class="btn" id="saveBtn" disabled>SAVE RESULT</button><button type="button" class="btn danger" id="deleteBtn" disabled>DELETE</button><button type="button" class="btn secondary" id="logoutBtn">LOG OUT</button></div></form>
+<div class="status" id="status" aria-live="polite"></div><p class="notice">Kisi date ka result dobara save karne par woh entry update hogi. Sirf latest 10 calendar dates rakhi jayengi.</p></div></section></main><footer class="footer">© ROCKY KING COMPANY</footer></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getDatabase,ref,onValue,update} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+const firebaseConfig={apiKey:"AIzaSyBU9C8hAaHFNNsjeUm-3YuOOcdUZm0O2L8",authDomain:"rock-kings-company-company.firebaseapp.com",databaseURL:"https://rock-kings-company-company-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"rock-kings-company-company",storageBucket:"rock-kings-company-company.firebasestorage.app",messagingSenderId:"1059221000793",appId:"1:1059221000793:web:488d7627dead8b3f1c9748",measurementId:"G-MG50NHSJ29"};
+const app=initializeApp(firebaseConfig),db=getDatabase(app),auth=getAuth(app),resultsRef=ref(db,"rocky-king-company/results"),$=id=>document.getElementById(id);
+// Saari dates India time (IST) mein; phone ki galat ghadi server time se theek hoti hai.
+let offset=0,all={},loaded=false,busy=false,shownDay="";
+const now=()=>new Date(Date.now()+offset);
+const keyOf=d=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+const todayKey=()=>keyOf(now());
+const minKey=()=>keyOf(new Date(now().getTime()-9*864e5));
+const isDate=k=>/^\d{4}-\d{2}-\d{2}$/.test(k);
+const dateLabel=(k,month="short")=>new Date(k+"T12:00:00+05:30").toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata",day:"2-digit",month,year:"numeric"});
+const recent=data=>Object.entries(data).filter(([k,v])=>isDate(k)&&k>=minKey()&&k<=todayKey()&&typeof v==="string").sort((a,b)=>b[0].localeCompare(a[0])).slice(0,10);
+const say=t=>$("status").textContent=t;
+
+function fillInput(){$("resultInput").value=all[$("dateInput").value]||"";buttons()}
+function buttons(){$("saveBtn").disabled=!loaded||busy;$("deleteBtn").disabled=!loaded||busy||!all[$("dateInput").value]}
+function render(){
+  const today=todayKey(),items=recent(all),t=items.find(([k])=>k===today);
+  if(shownDay!==today){const d=$("dateInput");if(!d.value||d.value===shownDay)d.value=today;shownDay=today}
+  $("dateInput").min=minKey();$("dateInput").max=today;
+  $("todayDate").textContent=dateLabel(today,"long");
+  if(!loaded)return;
+  $("todayResult").textContent=t?t[1]:"—";
+  $("historyCount").textContent=`${items.length} / 10 DAYS`;
+  const list=$("historyList");list.replaceChildren();
+  if(!items.length){list.innerHTML='<div class="empty">Abhi koi result save nahi hai.</div>';return}
+  for(const [k,v] of items){const row=document.createElement("div");row.className="entry";const date=document.createElement("span");date.className="entry-date";date.textContent=dateLabel(k);const value=document.createElement("span");value.className="entry-value";value.textContent=v;row.append(date,value);list.append(row)}
+}
+onValue(ref(db,".info/serverTimeOffset"),s=>{offset=s.val()||0;render();buttons()});
+onValue(resultsRef,s=>{all=s.val()||{};loaded=true;render();fillInput()},()=>{loaded=false;buttons();$("todayResult").textContent="Unavailable";$("historyList").innerHTML='<div class="empty">Result load nahi hua. Firebase rules check karein.</div>'});
+setInterval(()=>{if(shownDay!==todayKey()){render();fillInput()}},30000);
+render();
+
+onAuthStateChanged(auth,u=>{$("loginBtn").hidden=!!u;$("adminForm").classList.toggle("show",!!u);$("loginFields").hidden=!!u;$("updateFields").hidden=!u;$("adminHint").textContent=u?u.email:"Only admin can update results"});
+$("loginBtn").onclick=()=>{$("adminForm").classList.add("show");say("");$("emailInput").focus()};
+$("closeBtn").onclick=()=>{$("adminForm").classList.remove("show");$("passwordInput").value=""};
+$("loginFields").onsubmit=async e=>{e.preventDefault();$("signInBtn").disabled=true;say("Login ho raha hai…");try{await signInWithEmailAndPassword(auth,$("emailInput").value.trim(),$("passwordInput").value);$("passwordInput").value="";say("Login successful.")}catch{say("Login failed. Email/password check karein.")}$("signInBtn").disabled=false};
+$("resetBtn").onclick=async()=>{const email=$("emailInput").value.trim();if(!email){say("Pehle admin email likhein.");return}try{await sendPasswordResetEmail(auth,email);say("Agar account hai to reset link email par aayega.")}catch{say("Reset email nahi bheja ja saka.")}};
+$("dateInput").onchange=()=>{say("");fillInput()};
+
+async function write(value,done){
+  const day=$("dateInput").value;
+  if(!loaded||busy)return;
+  if(!isDate(day)||day<minKey()||day>todayKey()){say("Pichhle 10 din ki hi date chunein.");return}
+  // Sirf chuni hui date badlo, aur 10 din se purani entries hatao.
+  const changes={[day]:value};
+  for(const k of Object.keys(all))if(isDate(k)&&k<minKey())changes[k]=null;
+  busy=true;buttons();say("Save ho raha hai…");
+  try{await update(resultsRef,changes);say(done)}catch{say("Save nahi hua. Admin account aur Firebase rules check karein.")}
+  busy=false;fillInput();
+}
+$("updateFields").onsubmit=e=>{e.preventDefault();const v=$("resultInput").value.trim();if(!v){say("Result likhein, jaise 60 OK.");return}write(v,"Result save ho gaya.")};
+$("deleteBtn").onclick=()=>{if(confirm(dateLabel($("dateInput").value)+" ka result delete karein?"))write(null,"Result delete ho gaya.")};
+$("logoutBtn").onclick=async()=>{await signOut(auth);say("Logout ho gaye.")};
+</script></body></html>
